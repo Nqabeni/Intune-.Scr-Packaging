@@ -1,0 +1,34 @@
+============================================================
+  Intune Win32 App Configuration - DemoSaver
+  Packaged: 2026-08-11 19:49:25
+  Source file: C:\Temp\Projects\Intune Packaging\sample.src
+  Architecture: 64 (target: C:\Windows\System32)
+============================================================
+
+Name                 : DemoSaver
+Description          : Screen saver deployed via Intune
+
+INSTALL COMMAND
+  powershell.exe -ExecutionPolicy Bypass -WindowStyle Hidden -File install.ps1
+
+UNINSTALL COMMAND
+  powershell.exe -ExecutionPolicy Bypass -WindowStyle Hidden -File install.ps1 -Uninstall
+
+INSTALL BEHAVIOR
+  System (device context)
+
+DETECTION RULE (recommended - File)
+  Path : C:\Windows\System32\DemoSaver.src
+  Method: File or folder exists
+
+Alternative detection (script) : detection.ps1 (exit 0 = found, 1 = not found)
+
+REQUIREMENTS
+  Operating system architecture : 64-bit
+
+DEPLOYMENT NOTES
+  - The packaged folder to wrap with IntuneWinAppUtil.exe is: C:\Temp\Projects\Intune Packaging\_test_output\Source
+  - Content prep:  IntuneWinAppUtil.exe -c C:\Temp\Projects\Intune Packaging\_test_output\Source -s install.ps1 -o C:\Temp\Projects\Intune Packaging\_test_output
+  - The .intunewin produced is the file to upload as the Win32 app.
+  - Default screen saver NOT configured (deployment only). Use -SetDefaultScreenSaver to enable.
+============================================================
